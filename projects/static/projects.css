@@ -1,0 +1,207 @@
+.projects {
+    max-width: 1110px;
+    margin: 0 auto 3rem;
+    color: #f0f1f7;
+}
+
+.projects-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid #393e4b;
+}
+
+.projects h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    color: inherit;
+}
+
+.projects nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1rem;
+    font: .7rem/1.6 system-ui, sans-serif;
+}
+
+.projects nav a {
+    color: #a7b9ff;
+}
+
+.projects nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2rem;
+}
+
+.projects h2 {
+    margin: 2rem 0 1rem;
+    font-size: 1.15rem;
+    font-weight: 400;
+    scroll-margin-top: 5rem;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .9rem;
+}
+
+.project-grid article {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #393e4b;
+    border-radius: .6rem;
+    background: #252934;
+}
+
+.project-grid article:hover {
+    border-color: #798bc3;
+}
+
+.project-grid article:focus-within {
+    outline: 2px solid #a7b9ff;
+    outline-offset: 3px;
+}
+
+.project-grid article > div {
+    padding: 1rem;
+}
+
+.project-grid h3,
+.project-grid h3 a {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    color: inherit;
+}
+
+.project-grid h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.project-grid h3 img {
+    width: 1.4rem;
+}
+
+.project-grid .markdown {
+    filter: invert(1);
+}
+
+/* Stretch the title link over the card, keeping the separate source link above it. */
+.project-grid h3 a:first-child {
+    flex: 1;
+}
+
+.project-grid h3 a:first-child::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.project-grid .github::after {
+    content: "";
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    margin: -.35rem -.5rem -.35rem auto;
+    background: url(github.svg) center / 1rem no-repeat;
+    opacity: .8;
+}
+
+.project-grid .github:not(:first-child) {
+    position: relative;
+}
+
+.project-grid .github:hover::after,
+.project-grid .github:focus-visible::after {
+    opacity: 1;
+}
+
+.project-grid p {
+    margin: .4rem 0 0;
+    font: .75rem/1.55 system-ui, sans-serif;
+    color: #bec5d4;
+}
+
+.project-grid code {
+    display: block;
+    align-content: center;
+    min-height: 4.3rem;
+    padding: .8rem;
+    text-align: center;
+    font-size: .65rem;
+    background: #14171f;
+    color: #c5d6ff;
+}
+
+.project-grid code b {
+    color: #86e2cf;
+}
+
+.project-grid code i {
+    font-style: normal;
+    color: #ecb786;
+}
+
+.showcase {
+    grid-template-columns: 1.15fr 1fr;
+}
+
+.showcase .preview {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2;
+    object-fit: cover;
+}
+
+.showcase .jqplay {
+    object-position: left;
+}
+
+.showcase .emote {
+    background: #2c2240;
+    object-fit: contain;
+    padding: 1rem;
+}
+
+.showcase article:first-child h3 {
+    font-size: 1.25rem;
+}
+
+@media (min-width: 1001px) {
+    .showcase article:first-child {
+        grid-row: span 2;
+    }
+
+    .showcase article:not(:first-child) {
+        display: grid;
+        grid-template-columns: 39% 61%;
+        align-items: center;
+    }
+
+    .showcase article:not(:first-child) .preview {
+        height: 100%;
+        aspect-ratio: auto;
+        contain: size;
+    }
+}
+
+@media (max-width: 1000px) {
+    .showcase article:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
